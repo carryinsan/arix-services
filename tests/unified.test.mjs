@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createServer } from '../server.mjs';
+import { createServer } from '../local-dev.mjs';
 import { ArixUnifiedClient } from '../sdk/arix-unified.mjs';
 import { DEFAULT_HARDCODED_API_KEY } from '../lib/auth.js';
 
