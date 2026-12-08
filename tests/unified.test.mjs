@@ -295,7 +295,7 @@ test('8. Live Analytics Tracks All 4 Suites Accurately', async () => {
 });
 
 test('9. Static Portal UI & Integration Guide Served Cleanly', async () => {
-  for (const path of ['/', '/styles.css', '/app.js', '/openapi.json', '/INTEGRATION-GUIDE.md', '/favicon.svg']) {
+  for (const path of ['/', '/assets/styles.css', '/assets/app.js', '/openapi.json', '/INTEGRATION-GUIDE.md', '/favicon.svg']) {
     const res = await fetch(`${baseUrl}${path}`);
     assert.equal(res.status, 200, `Expected 200 for ${path}`);
   }
