@@ -1,5 +1,3 @@
-import { handleApiRequest } from '../lib/router.js';
-
 export const config = {
   api: {
     bodyParser: false,
@@ -7,10 +5,17 @@ export const config = {
   }
 };
 
+let routerPromise;
+
 export default async function handler(req, res) {
   try {
+    if (!routerPromise) {
+      routerPromise = import('../lib/router.js');
+    }
+    const { handleApiRequest } = await routerPromise;
     return await handleApiRequest(req, res);
   } catch (err) {
+    routerPromise = undefined;
     if (!res.headersSent) {
       res.statusCode = 500;
       res.setHeader('Content-Type', 'application/json; charset=utf-8');

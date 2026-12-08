@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Arix Unified API Platform — 102 developer tools across Artifacts, Document Intelligence, Deterministic Compute, and Developer Runtime Suites behind one unified API key.",
   "engines": {
-    "node": "22.x"
+    "node": ">=20"
   },
   "scripts": {
     "start": "node local-dev.mjs",
