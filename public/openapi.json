@@ -1,0 +1,88 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Arix Unified API Platform",
+    "version": "2.0.0",
+    "description": "One unified API gateway and single API key for all 4 Arix suites (102 tools): Artifact Generation, Document Intelligence & OCR, Deterministic Compute Engines, and Developer Runtime & Workspace Tools."
+  },
+  "servers": [
+    { "url": "/api/v1", "description": "Current deployment" }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "arx_live_..."
+      },
+      "apiKeyHeader": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key"
+      }
+    }
+  },
+  "security": [{ "bearerAuth": [] }, { "apiKeyHeader": [] }],
+  "paths": {
+    "/health": {
+      "get": { "security": [], "summary": "Service health, suite counts, and plan limits" }
+    },
+    "/catalog": {
+      "get": { "security": [], "summary": "List all 102 tools across all 4 suites with schemas and sample payloads" }
+    },
+    "/auth/register": {
+      "post": { "security": [], "summary": "Register with email and password to receive a unified API key" }
+    },
+    "/auth/login": {
+      "post": { "security": [], "summary": "Sign in with email and password to manage unified API keys and analytics" }
+    },
+    "/auth/me": {
+      "get": { "summary": "Get authenticated developer profile and active unified API keys" }
+    },
+    "/keys/create": {
+      "post": { "summary": "Create an additional named unified API key (up to 5 active keys)" }
+    },
+    "/keys/rotate": {
+      "post": { "summary": "Rotate an existing unified API key" }
+    },
+    "/keys/{keyId}": {
+      "delete": { "summary": "Revoke an active unified API key" }
+    },
+    "/analytics": {
+      "get": { "summary": "Real-time usage analytics, 7-day trend, per-suite breakdown, top tools, and recent request log" }
+    },
+    "/run": {
+      "post": { "summary": "Universal single endpoint to execute any of the 102 tools across all 4 suites" }
+    },
+    "/artifacts/{tool}": {
+      "post": { "summary": "Execute any of the 25 Artifact Generation tools (PDF, DOCX, XLSX, PPTX, EPUB, SVG, HTML, ZIP)" }
+    },
+    "/docs/{tool}": {
+      "post": { "summary": "Execute any of the 21 Document Intelligence & OCR tools" }
+    },
+    "/compute/{tool}": {
+      "post": { "summary": "Execute any of the 23 Deterministic Compute Engines" }
+    },
+    "/tools/{tool}": {
+      "post": { "summary": "Execute any of the 33 Developer Runtime & Workspace tools" }
+    },
+    "/uploads/start": {
+      "post": { "summary": "Start a resumable chunked upload session for large documents (up to 20 MB)" }
+    },
+    "/uploads/{id}/{part}": {
+      "put": { "summary": "Upload a 256 KB binary chunk" }
+    },
+    "/uploads/{id}/complete": {
+      "post": { "summary": "Reassemble chunks and process with a Document Intelligence tool" }
+    },
+    "/uploads/{id}": {
+      "delete": { "summary": "Cancel an active chunked upload session" }
+    },
+    "/jobs/{jobId}": {
+      "get": { "summary": "Poll status and output of a queued execution job" }
+    },
+    "/mcp": {
+      "post": { "summary": "Model Context Protocol (JSON-RPC 2.0) endpoint exposing all 102 tools to AI agents" }
+    }
+  }
+}

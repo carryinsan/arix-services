@@ -1,0 +1,26 @@
+{
+  "name": "arix-unified-api",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Arix Unified API Platform — 102 developer tools across Artifacts, Document Intelligence, Deterministic Compute, and Developer Runtime Suites behind one unified API key.",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs",
+    "test": "node --test tests/unified.test.mjs",
+    "check": "node --check server.mjs && node --check api/index.js && node --check lib/store.js && node --check lib/auth.js && node --check lib/analytics.js && node --check lib/catalog.js && node --check lib/http.js && node --check lib/router.js && node --check sdk/arix-unified.mjs && node --check public/app.js"
+  },
+  "exports": {
+    "./sdk": "./sdk/arix-unified.mjs"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "fast-xml-parser": "5.12.1",
+    "jszip": "3.10.2",
+    "pdfjs-dist": "6.5.438",
+    "tesseract.js": "7.0.0"
+  }
+}

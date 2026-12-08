@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arix Unified API — Developer Portal</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg viewBox="0 0 64 64" width="28" height="28" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#6366f1"/>
+                <stop offset="100%" stop-color="#06b6d4"/>
+              </linearGradient>
+            </defs>
+            <rect width="64" height="64" rx="16" fill="#0f172a"/>
+            <path d="M32 12L50 48H41.5L32 28.5L22.5 48H14L32 12Z" fill="url(#brandGrad)"/>
+            <circle cx="32" cy="44" r="4.5" fill="#38bdf8"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Arix Unified</div>
+          <div class="brand-sub">Developer Platform v2.0</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Portal Navigation">
+        <button class="nav-item active" data-view="overview">
+          <span class="nav-dot"></span>Overview
+        </button>
+        <button class="nav-item" data-view="account">
+          <span class="nav-dot"></span>API Keys &amp; Account
+        </button>
+        <button class="nav-item" data-view="catalog">
+          <span class="nav-dot"></span>Feature Catalog <span class="badge" id="navToolCount">102</span>
+        </button>
+        <button class="nav-item" data-view="playground">
+          <span class="nav-dot"></span>API Playground
+        </button>
+        <button class="nav-item" data-view="analytics">
+          <span class="nav-dot"></span>Live Analytics
+        </button>
+        <button class="nav-item" data-view="guide">
+          <span class="nav-dot"></span>Integration Guide
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-pill" id="healthPill">
+          <span class="pulse"></span>
+          <span id="healthText">Checking gateway…</span>
+        </div>
+        <div class="sidebar-actions">
+          <button class="btn btn-ghost btn-sm" id="themeToggle" type="button">Light Mode</button>
+          <a class="btn btn-ghost btn-sm" href="/openapi.json" target="_blank" rel="noopener">OpenAPI</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 class="page-title" id="pageTitle">Overview</h1>
+          <p class="page-sub" id="pageSub">One unified API key for Artifact Generation, Document Intelligence, Compute Engines, and Developer Tools.</p>
+        </div>
+        <div class="topbar-right">
+          <div class="account-chip" id="accountChip">
+            <span class="account-email" id="topbarEmail">Not signed in</span>
+            <button class="btn btn-primary btn-sm" id="topbarAuthBtn" type="button">Get Unified Key</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- VIEW: OVERVIEW -->
+      <section class="view active" id="view-overview">
+        <div class="kpi-grid">
+          <div class="card kpi">
+            <div class="kpi-label">Unified Tools</div>
+            <div class="kpi-value" id="kpiTotalTools">102</div>
+            <div class="kpi-foot">Across 4 integrated suites</div>
+          </div>
+          <div class="card kpi">
+            <div class="kpi-label">Requests Today</div>
+            <div class="kpi-value" id="kpiToday">—</div>
+            <div class="kpi-foot" id="kpiTodayLimit">Daily limit: 2,000</div>
+          </div>
+          <div class="card kpi">
+            <div class="kpi-label">Success Rate</div>
+            <div class="kpi-value" id="kpiSuccessRate">—</div>
+            <div class="kpi-foot" id="kpiTotalCalls">Sign in to track live calls</div>
+          </div>
+          <div class="card kpi">
+            <div class="kpi-label">Avg Latency</div>
+            <div class="kpi-value" id="kpiLatency">—</div>
+            <div class="kpi-foot">Real-time gateway median</div>
+          </div>
+        </div>
+
+        <div class="card key-hero">
+          <div class="key-hero-left">
+            <div class="eyebrow">UNIFIED AUTHENTICATION</div>
+            <h2>One API Key. Every Suite. Zero Friction.</h2>
+            <p class="muted">Create an account with your Gmail and password to unlock all 102 tools, isolated cloud workspaces, and live usage analytics.</p>
+          </div>
+          <div class="key-hero-right" id="overviewKeyBox">
+            <div class="key-display-row">
+              <code class="key-code" id="overviewKeyValue">Sign in with Gmail + Password to reveal your key</code>
+              <button class="btn btn-secondary btn-sm" id="overviewRevealBtn" type="button" hidden>Reveal</button>
+              <button class="btn btn-primary btn-sm" id="overviewCopyBtn" type="button">Get Key</button>
+            </div>
+            <div class="key-hint">Header: <code>Authorization: Bearer &lt;YOUR_UNIFIED_KEY&gt;</code></div>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h3>Four Unified Suites</h3>
+          <button class="btn btn-ghost btn-sm" data-goto="catalog" type="button">Explore all 102 tools &rarr;</button>
+        </div>
+        <div class="suite-grid" id="suiteGrid"></div>
+      </section>
+
+      <!-- VIEW: ACCOUNT & API KEYS -->
+      <section class="view" id="view-account">
+        <div class="two-col" id="authSection">
+          <div class="card">
+            <div class="auth-tabs">
+              <button class="tab-btn active" id="tabRegister" type="button">Create Account</button>
+              <button class="tab-btn" id="tabLogin" type="button">Sign In</button>
+            </div>
+            <form id="authForm" class="stack">
+              <div class="field" id="nameFieldWrap">
+                <label for="authName">Developer or App Name</label>
+                <input id="authName" type="text" placeholder="e.g. Arix Studio" autocomplete="name">
+              </div>
+              <div class="field">
+                <label for="authEmail">Gmail / Email Address</label>
+                <input id="authEmail" type="email" required placeholder="yourname@gmail.com" autocomplete="email">
+              </div>
+              <div class="field">
+                <label for="authPassword">Password</label>
+                <input id="authPassword" type="password" required minlength="6" placeholder="At least 6 characters" autocomplete="current-password">
+              </div>
+              <button class="btn btn-primary" id="authSubmitBtn" type="submit">Create Account &amp; Generate Unified Key</button>
+              <p class="form-msg" id="authMsg"></p>
+            </form>
+          </div>
+
+          <div class="card info-card">
+            <h3>What You Get Instantly</h3>
+            <ul class="check-list">
+              <li><strong>Single Unified API Key</strong> working across Artifacts, Documents, Compute, and Dev Tools</li>
+              <li><strong>2,000 requests/day</strong> and <strong>50,000 requests/month</strong> developer quota</li>
+              <li><strong>Up to 5 named keys</strong> per account with instant rotation and revocation</li>
+              <li><strong>Real-time analytics</strong> with 7-day trends, suite breakdowns, and request logs</li>
+              <li><strong>MCP JSON-RPC 2.0</strong> endpoint for direct AI agent integration</li>
+            </ul>
+          </div>
+        </div>
+
+        <div id="signedInSection" hidden>
+          <div class="card account-banner">
+            <div>
+              <div class="eyebrow">SIGNED IN DEVELOPER</div>
+              <h2 id="profileName">Developer</h2>
+              <p class="muted" id="profileEmail">email@gmail.com</p>
+            </div>
+            <div class="row gap">
+              <button class="btn btn-secondary" id="rotatePrimaryBtn" type="button">Rotate Primary Key</button>
+              <button class="btn btn-ghost" id="signOutBtn" type="button">Sign Out</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="section-head">
+              <div>
+                <h3>Unified API Keys</h3>
+                <p class="muted">Every active key works across all 4 suites (102 tools).</p>
+              </div>
+              <form id="createKeyForm" class="row gap">
+                <input id="newKeyLabel" type="text" placeholder="Key label (e.g. Production)" maxlength="50">
+                <button class="btn btn-primary btn-sm" type="submit">+ Create Key</button>
+              </form>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Label</th>
+                    <th>Unified Key</th>
+                    <th>Suites</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                    <th class="right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="keysTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: FEATURE CATALOG -->
+      <section class="view" id="view-catalog">
+        <div class="catalog-controls card">
+          <div class="pill-group" id="suiteFilterGroup">
+            <button class="pill active" data-suite="all" type="button">All Suites (102)</button>
+            <button class="pill" data-suite="artifacts" type="button">Artifacts (25)</button>
+            <button class="pill" data-suite="docs" type="button">Documents (21)</button>
+            <button class="pill" data-suite="compute" type="button">Compute (23)</button>
+            <button class="pill" data-suite="tools" type="button">Dev Tools (33)</button>
+          </div>
+          <input id="catalogSearch" class="search-input" type="search" placeholder="Search 102 tools (e.g. pdf, ocr, sql, matrix, finance, zip)…">
+        </div>
+        <div class="catalog-meta" id="catalogMeta">Showing 102 tools</div>
+        <div class="tool-grid" id="catalogGrid"></div>
+      </section>
+
+      <!-- VIEW: API PLAYGROUND -->
+      <section class="view" id="view-playground">
+        <div class="playground-grid">
+          <div class="card stack">
+            <div class="row between">
+              <h3>Request Builder</h3>
+              <span class="endpoint-badge" id="pgEndpoint">POST /api/v1/compute/precision-calculator</span>
+            </div>
+            <div class="row gap">
+              <div class="field grow">
+                <label for="pgSuite">Suite</label>
+                <select id="pgSuite">
+                  <option value="artifacts">Artifacts (25)</option>
+                  <option value="docs">Documents &amp; OCR (21)</option>
+                  <option value="compute" selected>Compute Engines (23)</option>
+                  <option value="tools">Developer Tools (33)</option>
+                </select>
+              </div>
+              <div class="field grow">
+                <label for="pgTool">Tool</label>
+                <select id="pgTool"></select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="pgApiKey">Unified API Key</label>
+              <input id="pgApiKey" type="text" placeholder="arx_live_… (auto-filled when signed in)">
+            </div>
+            <div class="field" id="pgFileWrap" hidden>
+              <label for="pgFile">Attach File (auto-encodes to base64 for Document / Archive tools)</label>
+              <input id="pgFile" type="file">
+            </div>
+            <div class="field">
+              <div class="row between">
+                <label for="pgBody">JSON Request Body</label>
+                <div class="row gap-xs">
+                  <button class="btn btn-ghost btn-xs" id="pgSampleBtn" type="button">Load Sample</button>
+                  <button class="btn btn-ghost btn-xs" id="pgFormatBtn" type="button">Format</button>
+                </div>
+              </div>
+              <textarea id="pgBody" rows="11" spellcheck="false"></textarea>
+            </div>
+            <button class="btn btn-primary" id="pgRunBtn" type="button">Run Request</button>
+          </div>
+
+          <div class="card stack">
+            <div class="row between">
+              <h3>Response</h3>
+              <div class="row gap-xs">
+                <span class="badge" id="pgStatus">Ready</span>
+                <span class="badge" id="pgTime">—</span>
+                <button class="btn btn-secondary btn-xs" id="pgDownloadBtn" type="button" hidden>Download Artifact</button>
+              </div>
+            </div>
+            <div id="pgPreviewBox" class="preview-box" hidden></div>
+            <pre class="code-out" id="pgOutput">Select any tool from the 4 suites and click "Run Request" to see live output.</pre>
+
+            <div class="snippet-box">
+              <div class="row between">
+                <div class="auth-tabs compact">
+                  <button class="tab-btn active" data-lang="curl" type="button">cURL</button>
+                  <button class="tab-btn" data-lang="js" type="button">JavaScript</button>
+                  <button class="tab-btn" data-lang="python" type="button">Python</button>
+                </div>
+                <button class="btn btn-ghost btn-xs" id="pgCopySnippetBtn" type="button">Copy Snippet</button>
+              </div>
+              <pre class="code-out compact" id="pgSnippet"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: LIVE ANALYTICS -->
+      <section class="view" id="view-analytics">
+        <div class="row between">
+          <div>
+            <h3>Real-Time Usage Analytics</h3>
+            <p class="muted">Live metering across all 4 suites for your unified account.</p>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="refreshAnalyticsBtn" type="button">Refresh Analytics</button>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="card kpi">
+            <div class="kpi-label">All-Time Calls</div>
+            <div class="kpi-value" id="anTotal">0</div>
+            <div class="kpi-foot" id="anErrors">0 errors</div>
+          </div>
+          <div class="card kpi">
+            <div class="kpi-label">Success Rate</div>
+            <div class="kpi-value" id="anSuccessRate">100%</div>
+            <div class="kpi-foot">Across all suites</div>
+          </div>
+          <div class="card kpi">
+            <div class="kpi-label">Average Latency</div>
+            <div class="kpi-value" id="anLatency">0 ms</div>
+            <div class="kpi-foot" id="anBytes">0 KB delivered</div>
+          </div>
+          <div class="card kpi">
+            <div class="kpi-label">Monthly Quota</div>
+            <div class="kpi-value" id="anMonthly">0 / 50,000</div>
+            <div class="progress"><div class="progress-fill" id="anMonthlyBar" style="width:0%"></div></div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h3>7-Day Request Volume</h3>
+            <div id="dailyChart" class="chart-wrap"></div>
+          </div>
+          <div class="card">
+            <h3>Suite Breakdown</h3>
+            <div id="suiteBreakdown" class="stack"></div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h3>Top Tools</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Suite</th><th>Tool</th><th class="right">Calls</th></tr></thead>
+                <tbody id="topToolsBody"><tr><td colspan="3" class="muted">No requests recorded yet.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Recent Requests</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Time</th><th>Suite / Tool</th><th>Status</th><th class="right">Latency</th></tr></thead>
+                <tbody id="recentLogsBody"><tr><td colspan="4" class="muted">Run a tool in the Playground to populate live logs.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: INTEGRATION GUIDE -->
+      <section class="view" id="view-guide">
+        <div class="card stack">
+          <div class="row between">
+            <div>
+              <h2>Integrate Arix Unified API in Your App</h2>
+              <p class="muted">Copy-paste ready snippets using your active unified API key.</p>
+            </div>
+            <div class="row gap-xs">
+              <a class="btn btn-secondary btn-sm" href="/INTEGRATION-GUIDE.md" download>Download Guide (.md)</a>
+              <a class="btn btn-ghost btn-sm" href="/openapi.json" download>Download OpenAPI (.json)</a>
+            </div>
+          </div>
+
+          <div class="auth-tabs" id="guideTabs">
+            <button class="tab-btn active" data-guide="node" type="button">Node.js / JS SDK</button>
+            <button class="tab-btn" data-guide="python" type="button">Python SDK</button>
+            <button class="tab-btn" data-guide="fetch" type="button">Fetch / Next.js</button>
+            <button class="tab-btn" data-guide="curl" type="button">cURL</button>
+            <button class="tab-btn" data-guide="mcp" type="button">AI Agent (MCP)</button>
+          </div>
+          <div class="relative">
+            <button class="btn btn-secondary btn-xs copy-float" id="copyGuideCodeBtn" type="button">Copy</button>
+            <pre class="code-out tall" id="guideCode"></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Unified Endpoint Reference</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Method</th><th>Endpoint</th><th>Purpose</th></tr></thead>
+              <tbody>
+                <tr><td><code>POST</code></td><td><code>/api/v1/auth/register</code></td><td>Create account with email &amp; password, returns unified API key</td></tr>
+                <tr><td><code>POST</code></td><td><code>/api/v1/auth/login</code></td><td>Sign in and retrieve your unified API keys &amp; session</td></tr>
+                <tr><td><code>GET</code></td><td><code>/api/v1/catalog</code></td><td>List all 102 tools across all 4 suites with schemas &amp; samples</td></tr>
+                <tr><td><code>GET</code></td><td><code>/api/v1/analytics</code></td><td>Live usage totals, 7-day trend, per-suite breakdown, recent logs</td></tr>
+                <tr><td><code>POST</code></td><td><code>/api/v1/run</code></td><td>Universal single endpoint — auto-routes any of the 102 tools</td></tr>
+                <tr><td><code>POST</code></td><td><code>/api/v1/artifacts/{tool}</code></td><td>Run any of the 25 Artifact Generation tools</td></tr>
+                <tr><td><code>POST</code></td><td><code>/api/v1/docs/{tool}</code></td><td>Run any of the 21 Document Intelligence &amp; OCR tools</td></tr>
+                <tr><td><code>POST</code></td><td><code>/api/v1/compute/{tool}</code></td><td>Run any of the 23 Deterministic Compute Engines</td></tr>
+                <tr><td><code>POST</code></td><td><code>/api/v1/tools/{tool}</code></td><td>Run any of the 33 Developer Runtime &amp; Workspace tools</td></tr>
+                <tr><td><code>POST</code></td><td><code>/api/v1/uploads/start</code></td><td>Resumable chunked upload session for large documents (up to 20 MB)</td></tr>
+                <tr><td><code>POST</code></td><td><code>/api/v1/mcp</code></td><td>Model Context Protocol (JSON-RPC 2.0) for AI agents</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
